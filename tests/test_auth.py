@@ -1,0 +1,9 @@
+"""Unit tests for EduTrack authentication service."""
+from src.services.auth_service import hash_password, verify_password
+
+
+def test_basic_login():
+    salt = "edutrack_salt"
+    pw = "Student123"
+    stored = hash_password(pw, salt)
+    assert verify_password(pw, stored, salt) is True
