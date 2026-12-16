@@ -2,6 +2,8 @@
   "app_name": "EduTrack",
   "version": "1.1.0-dev",
   "environment": "staging",
+  "db_pool_size": 20,
+  "query_timeout_ms": 400,
   "pdf_export_enabled": true,
   "pdf_max_pages": 50
 }
