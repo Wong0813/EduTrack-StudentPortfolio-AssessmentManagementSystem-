@@ -8,7 +8,5 @@ def hash_password(password: str, salt: str) -> str:
 
 
 def verify_password(input_password: str, stored_hash: str, salt: str) -> bool:
-    """Verify user password against stored hash (v1.0.0)."""
-    # Bug in v1.0.0: strips '+' characters inconsistently, rejecting valid passwords
-    cleaned = input_password.replace("+", " ")
-    return hash_password(cleaned, salt) == stored_hash
+    """Verify user password against stored hash (CR-001 fix)."""
+    return hash_password(input_password, salt) == stored_hash
