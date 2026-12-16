@@ -1,7 +1,7 @@
 {
   "app_name": "EduTrack",
-  "version": "1.0.0",
-  "environment": "production",
-  "db_pool_size": 10,
-  "query_timeout_ms": 3000
+  "version": "1.1.0-dev",
+  "environment": "staging",
+  "db_pool_size": 20,
+  "query_timeout_ms": 400
 }
