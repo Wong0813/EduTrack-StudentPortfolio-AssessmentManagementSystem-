@@ -1,0 +1,44 @@
+name: EduTrack CI/CD Pipeline
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verification:
+    name: Automated Code Verification
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Python syntax verification
+        run: |
+          python -m compileall -q .
+          echo "Python syntax verification passed."
+
+      - name: JSON configuration verification
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          for path in Path('.').rglob('*.json'):
+              if '.git' not in path.parts:
+                  with path.open(encoding='utf-8') as file:
+                      json.load(file)
+                  print(f"Validated: {path}")
+          PY
+
+      - name: Verification summary
+        run: echo "EduTrack automated verification completed successfully."
